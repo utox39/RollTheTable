@@ -10,6 +10,7 @@ import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
+import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -20,6 +21,11 @@ import java.util.Map;
 
 public class InvoicePDFGenerator {
 
+    private static final PDType1Font HELVETICA =
+            new PDType1Font(Standard14Fonts.FontName.HELVETICA);
+    private static final PDType1Font HELVETICA_BOLD =
+            new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
+
     public static ByteArrayOutputStream generateInvoicePDF(InvoiceBean invoice, OrdersBean order) throws IOException {
         try (PDDocument document = new PDDocument()) {
             PDPage page = new PDPage(PDRectangle.A4);
@@ -29,13 +35,13 @@ public class InvoicePDFGenerator {
 
             try (PDPageContentStream contentStream = new PDPageContentStream(document, page)) {
                 // HEADER AZIENDA
-                contentStream.setFont(PDType1Font.HELVETICA_BOLD, 12);
+                contentStream.setFont(HELVETICA_BOLD, 12);
                 contentStream.beginText();
                 contentStream.newLineAtOffset(50, 790);
                 contentStream.showText("RollTheTable s.p.a");
                 contentStream.endText();
 
-                contentStream.setFont(PDType1Font.HELVETICA, 10);
+                contentStream.setFont(HELVETICA, 10);
                 writeText(contentStream, "Via Giovanni Paolo II,132", 50, 775);
                 writeText(contentStream, "84084 Fisciano (SA) – Italia", 50, 760);
                 writeText(contentStream, "P.IVA: 12345678901", 50, 745);
@@ -107,7 +113,7 @@ public class InvoicePDFGenerator {
 
     private static void writeText(PDPageContentStream cs, String text, float x, float y) throws IOException {
         cs.beginText();
-        cs.setFont(PDType1Font.HELVETICA, 10);
+        cs.setFont(HELVETICA, 10);
         cs.newLineAtOffset(x, y);
         cs.showText(text);
         cs.endText();
@@ -115,7 +121,7 @@ public class InvoicePDFGenerator {
 
     private static void writeTextBold(PDPageContentStream cs, String text, float x, float y) throws IOException {
         cs.beginText();
-        cs.setFont(PDType1Font.HELVETICA_BOLD, 10);
+        cs.setFont(HELVETICA_BOLD, 10);
         cs.newLineAtOffset(x, y);
         cs.showText(text);
         cs.endText();
