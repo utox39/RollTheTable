@@ -62,7 +62,7 @@ jobs:
         run: mvn -B org.pitest:pitest-maven:mutationCoverage
 
       - name: Package WAR
-        run: mvn -B package
+        run: mvn -B package -DskipTests
 
       - name: Upload WAR
         uses: actions/upload-artifact@v4
