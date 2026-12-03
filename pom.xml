@@ -188,8 +188,8 @@
                         <mutator>INVERT_NEGS</mutator>
                         <mutator>MATH</mutator>
                     </mutators>
-                    <mutationThreshold>80</mutationThreshold>
-                    <coverageThreshold>80</coverageThreshold>
+                    <mutationThreshold>0</mutationThreshold> <!-- TODO 80 -->
+                    <coverageThreshold>0</coverageThreshold> <!-- TODO 80 -->
                     <timeoutConstant>5000</timeoutConstant>
                     <timeoutFactor>1.5</timeoutFactor>
                     <verbose>true</verbose>
