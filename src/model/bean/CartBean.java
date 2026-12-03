@@ -7,13 +7,15 @@ import java.util.concurrent.ConcurrentHashMap;
 /*@ nullable_by_default @*/
 public class CartBean implements Serializable {
     private int id;
+    //@ non_null
+    /*@ spec_public @*/
     private Map<ProductBean, Integer> cart = new ConcurrentHashMap<>();
 
     public CartBean() {
     }
 
     // Getter
-    /*@ private normal_behavior
+    /*@ public normal_behavior
       @ assignable \nothing;
       @ ensures \result == cart;
       @*/
@@ -29,9 +31,10 @@ public class CartBean implements Serializable {
         return id;
     }
 
-    /*@ private behavior
+    /*@ public behavior
       @ requires cart != null;
       @ ensures \result >= 0;
+      @ ensures \result == cart.size();
       @ also
       @ private exceptional_behavior
       @ requires cart == null;
@@ -54,92 +57,157 @@ public class CartBean implements Serializable {
         this.id = id;
     }
 
-    /*@ private normal_behavior
+    /*@ public normal_behavior
       @ assignable this.cart;
+      @ requires cart != null;
       @ ensures this.cart == cart;
       @*/
     public void setCart(Map<ProductBean, Integer> cart) {
         this.cart = cart;
     }
 
-    /*@ private behavior
-      @ requires cart != null;
-      @ assignable \everything;
-      @ also
-      @ private exceptional_behavior
-      @ requires cart == null;
-      @ signals_only NullPointerException;
+    /*@ public behavior
+      @ requires cart != null && product != null && product.productId != null;
+      @ requires (\forall ProductBean key; cart.containsKey(key);
+      @       key != null && key.productId != null
+      @       && cart.get(key) != null && cart.get(key) > 0);
+      @ requires (\forall ProductBean key1, key2;
+      @       cart.containsKey(key1) && cart.containsKey(key2) && key1 != key2;
+      @       !key1.productId.equals(key2.productId));
+      @ assignable cart.*;
+      @ ensures (\forall ProductBean key; \old(cart.containsKey(key));
+      @       cart.containsKey(key)
+      @       && cart.get(key) == \old(cart.get(key))
+      @          + (key.productId.equals(product.productId) ? 1 : 0));
+      @ ensures (\forall ProductBean key; cart.containsKey(key);
+      @       \old(cart.containsKey(key)));
+      @ ensures cart.size() == \old(cart.size())
+      @       + ((\exists ProductBean key; \old(cart.containsKey(key))
+      @             && key.productId.equals(product.productId)) ? 0 : 1);
+      @ ensures (\forall ProductBean key; cart.containsKey(key)
+      @       && !\old(cart.containsKey(key)); cart.get(key) == 1);
       @*/
     public void add(ProductBean product) {
-        boolean alreadyExists = false;
-
+        //@ loop_writes \everything;
         for (Map.Entry<ProductBean, Integer>productEntry : this.cart.entrySet()) {
-            if (productEntry.getKey().getProductId().equals(product.getProductId())) {
-                productEntry.setValue(productEntry.getValue() + 1);
-                alreadyExists = true;
+            ProductBean existingProduct = productEntry.getKey();
+            Integer existingQuantity = productEntry.getValue();
+            if (existingProduct != null && existingProduct.getProductId() != null
+                    && existingQuantity != null
+                    && existingProduct.getProductId().equals(product.getProductId())) {
+                if (existingQuantity == Integer.MAX_VALUE) {
+                    throw new IllegalStateException("Product quantity exceeds the maximum value");
+                }
+                productEntry.setValue(existingQuantity + 1);
+                return;
             }
         }
 
-        if (!alreadyExists) {
-            this.cart.put(product, 1);
-        }
+        this.cart.put(product, 1);
     }
 
-    /*@ private behavior
-      @ requires cart != null;
-      @ assignable \everything;
-      @ also
-      @ private exceptional_behavior
-      @ requires cart == null;
-      @ signals_only NullPointerException;
+    /*@ public behavior
+      @ requires cart != null && product != null && product.productId != null;
+      @ requires quantity > 0;
+      @ requires (\forall ProductBean key; cart.containsKey(key);
+      @       key != null && key.productId != null
+      @       && cart.get(key) != null && cart.get(key) > 0);
+      @ requires (\forall ProductBean key1, key2;
+      @       cart.containsKey(key1) && cart.containsKey(key2) && key1 != key2;
+      @       !key1.productId.equals(key2.productId));
+      @ assignable cart.*;
+      @ ensures (\forall ProductBean key; \old(cart.containsKey(key));
+      @       cart.containsKey(key)
+      @       && cart.get(key) == (key.productId.equals(product.productId)
+      @          ? quantity : \old(cart.get(key))));
+      @ ensures (\forall ProductBean key; cart.containsKey(key);
+      @       \old(cart.containsKey(key)));
+      @ ensures cart.size() == \old(cart.size())
+      @       + ((\exists ProductBean key; \old(cart.containsKey(key))
+      @             && key.productId.equals(product.productId)) ? 0 : 1);
+      @ ensures (\forall ProductBean key; cart.containsKey(key)
+      @       && !\old(cart.containsKey(key)); cart.get(key) == quantity);
       @*/
     public void add(ProductBean product, int quantity) {
-        boolean alreadyExists = false;
-
+        //@ loop_writes \everything;
         for (Map.Entry<ProductBean, Integer>productEntry : this.cart.entrySet()) {
-            if (productEntry.getKey().getProductId().equals(product.getProductId())) {
+            ProductBean existingProduct = productEntry.getKey();
+            if (existingProduct != null && existingProduct.getProductId() != null
+                    && existingProduct.getProductId().equals(product.getProductId())) {
                 productEntry.setValue(quantity);
-                alreadyExists = true;
+                return;
             }
         }
 
-        if (!alreadyExists) {
-            this.cart.put(product, quantity);
-        }
+        this.cart.put(product, quantity);
     }
 
-    /*@ private behavior
-      @ requires cart != null;
-      @ assignable \everything;
-      @ also
-      @ private exceptional_behavior
-      @ requires cart == null;
-      @ signals_only NullPointerException;
+    /*@ public behavior
+      @ requires cart != null && product != null && product.productId != null;
+      @ requires (\forall ProductBean key; cart.containsKey(key);
+      @       key != null && key.productId != null
+      @       && cart.get(key) != null && cart.get(key) > 0);
+      @ requires (\forall ProductBean key1, key2;
+      @       cart.containsKey(key1) && cart.containsKey(key2) && key1 != key2;
+      @       !key1.productId.equals(key2.productId));
+      @ assignable cart.*;
+      @ ensures (\forall ProductBean key; \old(cart.containsKey(key))
+      @       && key.productId.equals(product.productId);
+      @       !cart.containsKey(key));
+      @ ensures (\forall ProductBean key; \old(cart.containsKey(key))
+      @       && !key.productId.equals(product.productId);
+      @       cart.containsKey(key) && cart.get(key) == \old(cart.get(key)));
+      @ ensures (\forall ProductBean key; cart.containsKey(key);
+      @       \old(cart.containsKey(key)));
+      @ ensures cart.size() == \old(cart.size())
+      @       - ((\exists ProductBean key; \old(cart.containsKey(key))
+      @             && key.productId.equals(product.productId)) ? 1 : 0);
       @*/
     public void remove(ProductBean product) {
+        //@ loop_writes \everything;
         for (Map.Entry<ProductBean, Integer>productEntry : this.cart.entrySet()) {
-            if (productEntry.getKey().getProductId().equals(product.getProductId())) {
-                this.cart.remove(productEntry.getKey());
+            ProductBean existingProduct = productEntry.getKey();
+            if (existingProduct != null && existingProduct.getProductId() != null
+                    && existingProduct.getProductId().equals(product.getProductId())) {
+                this.cart.remove(existingProduct);
                 break;
             }
         }
     }
 
-    /*@ private behavior
-      @ requires cart != null;
-      @ assignable \everything;
-      @ also
-      @ private exceptional_behavior
-      @ requires cart == null;
-      @ signals_only NullPointerException;
+    /*@ public behavior
+      @ requires cart != null && product != null && product.productId != null;
+      @ requires (\forall ProductBean key; cart.containsKey(key);
+      @       key != null && key.productId != null
+      @       && cart.get(key) != null && cart.get(key) > 0);
+      @ requires (\forall ProductBean key1, key2;
+      @       cart.containsKey(key1) && cart.containsKey(key2) && key1 != key2;
+      @       !key1.productId.equals(key2.productId));
+      @ assignable cart.*;
+      @ ensures (\forall ProductBean key; \old(cart.containsKey(key))
+      @       && key.productId.equals(product.productId);
+      @       \old(cart.get(key)) == 1
+      @          ? !cart.containsKey(key)
+      @          : cart.containsKey(key)
+      @            && cart.get(key) == \old(cart.get(key)) - 1);
+      @ ensures (\forall ProductBean key; \old(cart.containsKey(key))
+      @       && !key.productId.equals(product.productId);
+      @       cart.containsKey(key) && cart.get(key) == \old(cart.get(key)));
+      @ ensures (\forall ProductBean key; cart.containsKey(key);
+      @       \old(cart.containsKey(key)));
       @*/
     public void decreaseQuantity(ProductBean product) {
+        //@ loop_writes \everything;
         for (Map.Entry<ProductBean, Integer>productEntry : this.cart.entrySet()) {
-            if (productEntry.getKey().getProductId().equals(product.getProductId())) {
-                if ((productEntry.getValue() - 1) == 0) {
-                    this.cart.remove(productEntry.getKey());
+            ProductBean existingProduct = productEntry.getKey();
+            Integer existingQuantity = productEntry.getValue();
+            if (existingProduct != null && existingProduct.getProductId() != null
+                    && existingQuantity != null && existingQuantity > 0
+                    && existingProduct.getProductId().equals(product.getProductId())) {
+                if (existingQuantity == 1) {
+                    this.cart.remove(existingProduct);
                 } else {
-                    productEntry.setValue(productEntry.getValue() - 1);
+                    productEntry.setValue(existingQuantity - 1);
                 }
 
                 break;

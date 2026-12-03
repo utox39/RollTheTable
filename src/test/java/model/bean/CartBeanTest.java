@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CartBeanTest {
@@ -47,6 +48,16 @@ class CartBeanTest {
 
         assertEquals(1, cart.getCart().size());
         assertEquals(4, cart.getCart().get(original));
+    }
+
+    @Test
+    void addRejectsQuantityOverflow() {
+        ProductBean product = product("book-1");
+        cart.add(product, Integer.MAX_VALUE);
+
+        assertThrows(IllegalStateException.class, () -> cart.add(product));
+
+        assertEquals(Integer.MAX_VALUE, cart.getCart().get(product));
     }
 
     @Test
