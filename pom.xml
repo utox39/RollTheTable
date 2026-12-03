@@ -181,11 +181,78 @@
                                     <executable>${openjml.executable}</executable>
                                     <classpathScope>compile</classpathScope>
                                     <arguments>
-                                        <argument>--check</argument>
+                                        <argument>--esc</argument>
+                                        <argument>--progress</argument>
+                                        <argument>--timeout=10</argument>
+                                        <argument>--exclude=toString</argument>
                                         <argument>--class-path</argument>
                                         <classpath/>
-                                        <argument>--dir</argument>
+                                        <argument>--source-path</argument>
                                         <argument>${project.build.sourceDirectory}</argument>
+                                        <argument>--dir</argument>
+                                        <argument>${project.build.sourceDirectory}/model/bean</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>check-jml-utilities</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>${openjml.executable}</executable>
+                                    <classpathScope>compile</classpathScope>
+                                    <arguments>
+                                        <argument>--esc</argument>
+                                        <argument>--progress</argument>
+                                        <argument>--timeout=10</argument>
+                                        <argument>--class-path</argument>
+                                        <classpath/>
+                                        <argument>--source-path</argument>
+                                        <argument>${project.build.sourceDirectory}</argument>
+                                        <argument>${project.build.sourceDirectory}/util/HashUtil.java</argument>
+                                        <argument>${project.build.sourceDirectory}/util/ExpireDateDeserializer.java</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>jml-rac</id>
+            <properties>
+                <openjml.executable>openjml</openjml.executable>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.5.0</version>
+                        <executions>
+                            <execution>
+                                <id>instrument-jml-beans</id>
+                                <phase>process-classes</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>${openjml.executable}</executable>
+                                    <classpathScope>compile</classpathScope>
+                                    <arguments>
+                                        <argument>--rac</argument>
+                                        <argument>--rac-show-source=source</argument>
+                                        <argument>--class-path</argument>
+                                        <classpath/>
+                                        <argument>--source-path</argument>
+                                        <argument>${project.build.sourceDirectory}</argument>
+                                        <argument>-d</argument>
+                                        <argument>${project.build.directory}/rac-classes</argument>
+                                        <argument>--dir</argument>
+                                        <argument>${project.build.sourceDirectory}/model/bean</argument>
                                     </arguments>
                                 </configuration>
                             </execution>

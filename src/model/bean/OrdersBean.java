@@ -10,20 +10,25 @@ public class OrdersBean implements Serializable {
 
     /*@ nullable_by_default @*/
     public class PurchaseInfo implements Serializable {
+        //@ public invariant quantity > 0 && priceAtPurchase >= 0.0 && !Double.isInfinite(priceAtPurchase);
+        /*@ spec_public @*/
         private int quantity;
+        /*@ spec_public @*/
         private double priceAtPurchase;
 
-        /*@ private normal_behavior
+        /*@ public normal_behavior
+          @ requires quantity > 0;
+          @ requires priceAtPurchase >= 0.0 && !Double.isInfinite(priceAtPurchase);
           @ assignable \nothing;
           @ ensures this.quantity == quantity;
-          @ ensures this.priceAtPurchase == priceAtPurchase || (Double.isNaN(this.priceAtPurchase) && Double.isNaN(priceAtPurchase));
+          @ ensures this.priceAtPurchase == priceAtPurchase;
           @*/
         public PurchaseInfo(int quantity, double priceAtPurchase) {
             this.quantity = quantity;
             this.priceAtPurchase = priceAtPurchase;
         }
 
-        /*@ private normal_behavior
+        /*@ public normal_behavior
           @ assignable \nothing;
           @ ensures \result == quantity;
           @*/
@@ -31,7 +36,7 @@ public class OrdersBean implements Serializable {
             return quantity;
         }
 
-        /*@ private normal_behavior
+        /*@ public normal_behavior
           @ assignable \nothing;
           @ ensures \result == priceAtPurchase || (Double.isNaN(\result) && Double.isNaN(priceAtPurchase));
           @*/
@@ -39,7 +44,8 @@ public class OrdersBean implements Serializable {
             return priceAtPurchase;
         }
 
-        /*@ private normal_behavior
+        /*@ public normal_behavior
+          @ requires quantity > 0;
           @ assignable this.quantity;
           @ ensures this.quantity == quantity;
           @*/
@@ -47,9 +53,10 @@ public class OrdersBean implements Serializable {
             this.quantity = quantity;
         }
 
-        /*@ private normal_behavior
+        /*@ public normal_behavior
+          @ requires priceAtPurchase >= 0.0 && !Double.isInfinite(priceAtPurchase);
           @ assignable this.priceAtPurchase;
-          @ ensures this.priceAtPurchase == priceAtPurchase || (Double.isNaN(this.priceAtPurchase) && Double.isNaN(priceAtPurchase));
+          @ ensures this.priceAtPurchase == priceAtPurchase;
           @*/
         public void setPriceAtPurchase(double priceAtPurchase) {
             this.priceAtPurchase = priceAtPurchase;
@@ -63,6 +70,7 @@ public class OrdersBean implements Serializable {
     private int billingAddressId;
     private Date purchaseDate;
     private double shippingPrice;
+    /*@ spec_public @*/
     /*@ non_null @*/
     private Map<ProductBean, PurchaseInfo> products = new ConcurrentHashMap<>();
 
@@ -181,15 +189,19 @@ public class OrdersBean implements Serializable {
         this.billingAddressId = billingAddressId;
     }
 
-    /*@ private normal_behavior
+    /*@ public normal_behavior
       @ assignable \nothing;
       @ ensures \result == products;
       @*/
     public Map<ProductBean, PurchaseInfo> getProducts() {
         return products;
     }
-    /*@ private normal_behavior
-      @ requires productBean != null && quantity > 0 && priceAtPurchase >= 0;
+    /*@ public normal_behavior
+      @ requires productBean != null;
+      @ requires quantity > 0;
+      @ requires priceAtPurchase >= 0.0 && !Double.isInfinite(priceAtPurchase);
+      @ assignable products.*;
+      @ ensures products.get(productBean) != null;
       @ ensures products.get(productBean).quantity == quantity;
       @ ensures products.get(productBean).priceAtPurchase == priceAtPurchase;
       @*/
@@ -198,4 +210,3 @@ public class OrdersBean implements Serializable {
         products.put(productBean, purchaseInfo);
     }
 }
-

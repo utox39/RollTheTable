@@ -9,6 +9,7 @@ class HashUtilTest {
     void digestReturnsKnownSha256ForAsciiInput() {
         byte[] digest = HashUtil.digest("abc");
 
+        assertEquals(32, digest.length);
         assertEquals(
                 "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
                 HashUtil.hashToHexString(digest)
