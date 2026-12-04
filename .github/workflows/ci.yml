@@ -26,13 +26,6 @@ jobs:
           java-version: "22"
           cache: maven
 
-      - name: Snyk Vulnerability Scan
-        uses: snyk/actions/maven@v1
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        with:
-          args: --severity-threshold=high
-
       - name: Run tests and generate JaCoCo report
         run: mvn -B clean test
 
@@ -67,6 +60,13 @@ jobs:
 
       - name: Run PITest mutation testing
         run: mvn -B org.pitest:pitest-maven:mutationCoverage
+
+      - name: Snyk Vulnerability Scan
+        uses: snyk/actions/maven@v1
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --severity-threshold=high
 
       - name: Package WAR
         run: mvn -B package -DskipTests
