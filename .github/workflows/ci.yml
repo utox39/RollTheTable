@@ -61,6 +61,15 @@ jobs:
       - name: Run PITest mutation testing
         run: mvn -B org.pitest:pitest-maven:mutationCoverage
 
+      # Install the Snyk CLI because the Snyk GitHub action returns an error with the current Java version (22).
+      - name: Install Snyk CLI
+        run: npm install --global snyk
+
+      - name: Snyk Vulnerability Scan
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: snyk test --severity-threshold=high
+
       - name: Package WAR
         run: mvn -B package -DskipTests
 
