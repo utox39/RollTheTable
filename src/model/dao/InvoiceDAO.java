@@ -58,18 +58,24 @@ public class InvoiceDAO {
 
     public InvoiceBean doGetInvoiceById(int invoiceId) throws SQLException {
         Connection conn = DatabaseConnectionPool.getConnection();
-        PreparedStatement ps = conn.prepareStatement(SELECT_BY_ID_SQL);
+        PreparedStatement ps = null;
 
-        ps.setInt(1, invoiceId);
+        try {
+            ps = conn.prepareStatement(SELECT_BY_ID_SQL);
+            ps.setInt(1, invoiceId);
 
-        try (ResultSet rs = ps.executeQuery()) {
-            if (rs.next()) {
-                return extractInvoiceFromResultSet(rs);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return extractInvoiceFromResultSet(rs);
+                }
             }
+            return null;
+        } finally {
+            if (ps != null) {
+                ps.close();
+            }
+            DatabaseConnectionPool.releaseConnection(conn);
         }
-
-
-        return null;
     }
 
     public List<InvoiceBean> doGetAllInvoices() throws SQLException {

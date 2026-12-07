@@ -45,7 +45,10 @@ public class DatabaseConnectionPool {
     DatabaseConnectionPool() {}
 
     private static String getEnvOrDefault(String name, String defaultValue) {
-        String value = System.getenv(name);
+        return resolveEnvOrDefault(System.getenv(name), defaultValue);
+    }
+
+    static String resolveEnvOrDefault(String value, String defaultValue) {
         return (value == null || value.isEmpty()) ? defaultValue : value;
     }
 
