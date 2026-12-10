@@ -140,17 +140,17 @@
                                         <limit>
                                             <counter>LINE</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>0</minimum> <!-- TODO 0.8 -->
+                                            <minimum>0.8</minimum>
                                         </limit>
                                         <limit>
                                             <counter>BRANCH</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>0</minimum> <!-- TODO 0.75 -->
+                                            <minimum>0.75</minimum>
                                         </limit>
                                         <limit>
                                             <counter>CLASS</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>0</minimum> <!-- TODO 1.0 -->
+                                            <minimum>1.0</minimum>
                                         </limit>
                                     </limits>
                                 </rule>
