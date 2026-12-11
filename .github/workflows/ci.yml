@@ -26,11 +26,8 @@ jobs:
           java-version: "22"
           cache: maven
 
-      - name: Run tests and generate JaCoCo report
-        run: mvn -B clean test
-
-      - name: Run JaCoCo quality gates
-        run: mvn -B verify
+      - name: Run tests, generate JaCoCo report, and enforce coverage gates
+        run: mvn -B clean verify
 
       - name: Generate test report
         uses: dorny/test-reporter@v2

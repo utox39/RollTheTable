@@ -31,6 +31,11 @@ class CartBeanTest {
     }
 
     @Test
+    void emptyCartHasZeroQuantity() {
+        assertEquals(0, cart.getQuantity());
+    }
+
+    @Test
     void addProductWithExistingIdIncrementsItsQuantity() {
         ProductBean original = product("book-1");
         cart.add(original);
@@ -91,6 +96,18 @@ class CartBeanTest {
         cart.decreaseQuantity(product("book-1"));
 
         assertEquals(2, cart.getCart().get(product));
+    }
+
+    @Test
+    void decreaseQuantityDoesNotChangeZeroQuantityEntry() {
+        ProductBean product = product("book-1");
+        Map<ProductBean, Integer> entries = new HashMap<>();
+        entries.put(product, 0);
+        cart.setCart(entries);
+
+        cart.decreaseQuantity(product("book-1"));
+
+        assertEquals(0, cart.getCart().get(product));
     }
 
     @Test

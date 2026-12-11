@@ -214,15 +214,24 @@
                 </dependencies>
                 <configuration>
                     <targetClasses>
-                        <param>model.bean.CartBean</param>
-                        <param>model.bean.PaymentMethodBean</param>
-                        <param>util.HashUtil</param>
-                        <param>util.ExpireDateDeserializer</param>
+                        <param>admin.*</param>
+                        <param>control.*</param>
+                        <param>control.admin.*</param>
+                        <param>db.*</param>
+                        <param>filter.*</param>
+                        <param>model.bean.*</param>
+                        <param>model.dao.*</param>
+                        <param>util.*</param>
                     </targetClasses>
                     <targetTests>
-                        <param>model.bean.CartBeanTest</param>
-                        <param>util.ExpireDateDeserializerTest</param>
-                        <param>util.HashUtilTest</param>
+                        <param>admin.*Test</param>
+                        <param>control.*Test</param>
+                        <param>control.admin.*Test</param>
+                        <param>db.*Test</param>
+                        <param>filter.*Test</param>
+                        <param>model.bean.*Test</param>
+                        <param>model.dao.*Test</param>
+                        <param>util.*Test</param>
                     </targetTests>
                     <mutators>
                         <mutator>CONDITIONALS_BOUNDARY</mutator>
@@ -230,8 +239,8 @@
                         <mutator>INVERT_NEGS</mutator>
                         <mutator>MATH</mutator>
                     </mutators>
-                    <mutationThreshold>0</mutationThreshold> <!-- TODO 80 -->
-                    <coverageThreshold>0</coverageThreshold> <!-- TODO 80 -->
+                    <mutationThreshold>80</mutationThreshold>
+                    <coverageThreshold>80</coverageThreshold>
                     <timeoutConstant>5000</timeoutConstant>
                     <timeoutFactor>1.5</timeoutFactor>
                     <verbose>true</verbose>

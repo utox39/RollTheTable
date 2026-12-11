@@ -34,6 +34,11 @@ class HashUtilTest {
     }
 
     @Test
+    void hashToHexStringReturnsEmptyStringForEmptyInput() {
+        assertEquals("", HashUtil.hashToHexString(new byte[0]));
+    }
+
+    @Test
     void digestUsesUtf8Encoding() {
         assertEquals(
                 "850f7dc43910ff890f8879c0ed26fe697c93a067ad93a7d50f466a7028a9bf4e",
