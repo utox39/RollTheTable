@@ -7,6 +7,7 @@ import model.bean.ProductBean;
 import model.dao.CustomerDAO;
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.text.PDFTextStripper;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedConstruction;
 
@@ -46,6 +47,10 @@ class InvoicePDFGeneratorTest {
             assertTrue(output.size() > 0);
             try (PDDocument document = Loader.loadPDF(output.toByteArray())) {
                 assertTrue(document.getNumberOfPages() > 0);
+                String text = new PDFTextStripper().getText(document);
+                assertTrue(text.indexOf("Codice") < text.indexOf("Test Book"));
+                assertTrue(text.indexOf("Test Book") < text.indexOf("Totale senza IVA"));
+                assertTrue(text.indexOf("Totale senza IVA") < text.indexOf("Totale Fattura"));
             }
         }
     }
