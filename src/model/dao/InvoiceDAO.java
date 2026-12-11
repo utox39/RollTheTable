@@ -81,11 +81,16 @@ public class InvoiceDAO {
     public List<InvoiceBean> doGetAllInvoices() throws SQLException {
         List<InvoiceBean> invoices = new ArrayList<>();
         Connection conn = DatabaseConnectionPool.getConnection();
-        PreparedStatement ps = conn.prepareStatement(SELECT_ALL_SQL);
-        ResultSet rs = ps.executeQuery();
 
-        while (rs.next()) {
-            invoices.add(extractInvoiceFromResultSet(rs));
+        try {
+            try (PreparedStatement ps = conn.prepareStatement(SELECT_ALL_SQL);
+                 ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    invoices.add(extractInvoiceFromResultSet(rs));
+                }
+            }
+        } finally {
+            DatabaseConnectionPool.releaseConnection(conn);
         }
 
         return invoices;
@@ -103,16 +108,18 @@ public class InvoiceDAO {
     public InvoiceBean doRetrieveByPurchaseId(int purchaseId) throws SQLException {
         String sql = "SELECT * FROM invoice WHERE purchase_id = ?";
         Connection conn = DatabaseConnectionPool.getConnection();
-        PreparedStatement ps = conn.prepareStatement(sql);
 
-        ps.setInt(1, purchaseId);
+        try {
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setInt(1, purchaseId);
 
-        try (ResultSet rs = ps.executeQuery()) {
-            if (rs.next()) {
-                return extractInvoiceFromResultSet(rs);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        return extractInvoiceFromResultSet(rs);
+                    }
+                }
             }
         } finally {
-            ps.close();
             DatabaseConnectionPool.releaseConnection(conn);
         }
 
