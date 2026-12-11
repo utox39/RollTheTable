@@ -3,15 +3,26 @@ package benchmarks.model.bean;
 import model.bean.CartBean;
 import model.bean.ProductBean;
 import org.openjdk.jmh.annotations.Benchmark;
+import org.openjdk.jmh.annotations.BenchmarkMode;
+import org.openjdk.jmh.annotations.Fork;
 import org.openjdk.jmh.annotations.Level;
+import org.openjdk.jmh.annotations.Measurement;
+import org.openjdk.jmh.annotations.Mode;
 import org.openjdk.jmh.annotations.Param;
 import org.openjdk.jmh.annotations.Scope;
 import org.openjdk.jmh.annotations.Setup;
 import org.openjdk.jmh.annotations.State;
+import org.openjdk.jmh.annotations.Warmup;
+import org.openjdk.jmh.annotations.OutputTimeUnit;
 
-import java.util.Iterator;
+import java.util.concurrent.TimeUnit;
 
 @State(Scope.Thread)
+@BenchmarkMode(Mode.AverageTime)
+@OutputTimeUnit(TimeUnit.NANOSECONDS)
+@Warmup(iterations = 3, time = 1, timeUnit = TimeUnit.SECONDS)
+@Measurement(iterations = 5, time = 1, timeUnit = TimeUnit.SECONDS)
+@Fork(2)
 public class CartBeanBenchmark {
     @Param({"10", "100", "1000"})
     public int cartSize;
@@ -28,8 +39,9 @@ public class CartBeanBenchmark {
             cart.add(product);
         }
 
-        Iterator<ProductBean> products = cart.getCart().keySet().iterator();
-        matchingProduct = products.next();
+        for (ProductBean product : cart.getCart().keySet()) {
+            matchingProduct = product;
+        }
     }
 
     @Benchmark

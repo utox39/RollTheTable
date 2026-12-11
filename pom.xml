@@ -12,6 +12,13 @@
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <jmh.core.version>1.37</jmh.core.version>
+        <jmh.includes>.*Benchmark.*</jmh.includes>
+        <jmh.forks>1</jmh.forks>
+        <jmh.warmup.iterations>1</jmh.warmup.iterations>
+        <jmh.warmup.time>1s</jmh.warmup.time>
+        <jmh.measurement.iterations>2</jmh.measurement.iterations>
+        <jmh.measurement.time>1s</jmh.measurement.time>
     </properties>
 
     <dependencies>
@@ -54,6 +61,13 @@
         </dependency>
 
         <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-launcher</artifactId>
+            <version>6.1.3</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-junit-jupiter</artifactId>
             <version>5.25.0</version>
@@ -63,7 +77,7 @@
         <dependency>
             <groupId>org.openjdk.jmh</groupId>
             <artifactId>jmh-core</artifactId>
-            <version>1.37</version>
+            <version>${jmh.core.version}</version>
             <scope>provided</scope>
         </dependency>
 
@@ -80,7 +94,7 @@
 
     <build>
         <finalName>RollTheTable</finalName>
-        <sourceDirectory>src</sourceDirectory>
+        <sourceDirectory>src/control</sourceDirectory>
         <testSourceDirectory>src/test/java</testSourceDirectory>
 
         <plugins>
@@ -88,12 +102,40 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.16.0</version>
-                <configuration>
-                    <excludes>
-                        <exclude>test/**</exclude>
-                        <exclude>benchmarks/**</exclude>
-                    </excludes>
-                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.1</version>
+                <executions>
+                    <execution>
+                        <id>add-production-source-roots</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>src/db</source>
+                                <source>src/filter</source>
+                                <source>src/model</source>
+                                <source>src/util</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>add-benchmark-test-source</id>
+                        <phase>generate-test-sources</phase>
+                        <goals>
+                            <goal>add-test-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>src/benchmarks</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -222,27 +264,41 @@
                     </plugin>
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>build-helper-maven-plugin</artifactId>
-                        <version>3.9.0</version>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.8.0</version>
                         <executions>
                             <execution>
-                                <id>add-jmh-test-sources</id>
-                                <phase>generate-test-sources</phase>
+                                <id>run-jmh-benchmarks</id>
+                                <phase>verify</phase>
                                 <goals>
-                                    <goal>add-test-source</goal>
+                                    <goal>exec</goal>
                                 </goals>
                                 <configuration>
-                                    <sources>
-                                        <source>src/benchmarks</source>
-                                    </sources>
+                                    <executable>java</executable>
+                                    <classpathScope>test</classpathScope>
+                                    <arguments>
+                                        <argument>-classpath</argument>
+                                        <classpath/>
+                                        <argument>org.openjdk.jmh.Main</argument>
+                                        <argument>${jmh.includes}</argument>
+                                        <argument>-f</argument>
+                                        <argument>${jmh.forks}</argument>
+                                        <argument>-wi</argument>
+                                        <argument>${jmh.warmup.iterations}</argument>
+                                        <argument>-w</argument>
+                                        <argument>${jmh.warmup.time}</argument>
+                                        <argument>-i</argument>
+                                        <argument>${jmh.measurement.iterations}</argument>
+                                        <argument>-r</argument>
+                                        <argument>${jmh.measurement.time}</argument>
+                                        <argument>-rf</argument>
+                                        <argument>json</argument>
+                                        <argument>-rff</argument>
+                                        <argument>${project.build.directory}/jmh-results.json</argument>
+                                    </arguments>
                                 </configuration>
                             </execution>
                         </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>exec-maven-plugin</artifactId>
-                        <version>3.8.0</version>
                         <configuration>
                             <classpathScope>test</classpathScope>
                         </configuration>
@@ -279,9 +335,9 @@
                                         <argument>--class-path</argument>
                                         <classpath/>
                                         <argument>--source-path</argument>
-                                        <argument>${project.build.sourceDirectory}</argument>
+                                        <argument>${project.basedir}/src</argument>
                                         <argument>--dir</argument>
-                                        <argument>${project.build.sourceDirectory}/model/bean</argument>
+                                        <argument>${project.basedir}/src/model/bean</argument>
                                     </arguments>
                                 </configuration>
                             </execution>
@@ -301,9 +357,9 @@
                                         <argument>--class-path</argument>
                                         <classpath/>
                                         <argument>--source-path</argument>
-                                        <argument>${project.build.sourceDirectory}</argument>
-                                        <argument>${project.build.sourceDirectory}/util/HashUtil.java</argument>
-                                        <argument>${project.build.sourceDirectory}/util/ExpireDateDeserializer.java</argument>
+                                        <argument>${project.basedir}/src</argument>
+                                        <argument>${project.basedir}/src/util/HashUtil.java</argument>
+                                        <argument>${project.basedir}/src/util/ExpireDateDeserializer.java</argument>
                                     </arguments>
                                 </configuration>
                             </execution>
@@ -339,12 +395,42 @@
                                         <argument>--class-path</argument>
                                         <classpath/>
                                         <argument>--source-path</argument>
-                                        <argument>${project.build.sourceDirectory}</argument>
+                                        <argument>${project.basedir}/src</argument>
                                         <argument>-d</argument>
                                         <argument>${project.build.directory}/rac-classes</argument>
                                         <argument>--dir</argument>
-                                        <argument>${project.build.sourceDirectory}/model/bean</argument>
+                                        <argument>${project.basedir}/src/model/bean</argument>
                                     </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>amber</id>
+            <properties>
+                <jmh.core.version>1.37-extended</jmh.core.version>
+                <jmh.includes>benchmarks.amber.AmberCartBeanBenchmark</jmh.includes>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>build-helper-maven-plugin</artifactId>
+                        <version>3.6.1</version>
+                        <executions>
+                            <execution>
+                                <id>add-amber-benchmark-sources</id>
+                                <phase>generate-test-sources</phase>
+                                <goals>
+                                    <goal>add-test-source</goal>
+                                </goals>
+                                <configuration>
+                                    <sources>
+                                        <source>src/amber-benchmarks</source>
+                                    </sources>
                                 </configuration>
                             </execution>
                         </executions>
