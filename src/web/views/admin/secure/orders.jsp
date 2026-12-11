@@ -4,6 +4,8 @@
 <%@ page import="java.util.Map" %>
 <%@ page import="model.bean.ProductBean" %>
 <%@ page import="java.math.BigDecimal" %>
+<%@ page import="java.time.LocalDate" %>
+<%@ page import="java.time.format.DateTimeParseException" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
 <html lang="it">
@@ -32,19 +34,38 @@
         if ((orders == null) || orders.isEmpty()) {
     %>
     <h3 class="text-center">Non ci sono ordini...</h3>
-    <%	} else { %>
+    <%	} else {
+        String startDate = "";
+        String endDate = "";
+        try {
+            String startDateParam = request.getParameter("startDate");
+            if (startDateParam != null) {
+                startDate = LocalDate.parse(startDateParam).toString();
+            }
+        } catch (DateTimeParseException ignored) {
+            // Ignore invalid date input and leave the field blank.
+        }
+        try {
+            String endDateParam = request.getParameter("endDate");
+            if (endDateParam != null) {
+                endDate = LocalDate.parse(endDateParam).toString();
+            }
+        } catch (DateTimeParseException ignored) {
+            // Ignore invalid date input and leave the field blank.
+        }
+    %>
 
     <div class="container mb-4">
         <form class="row g-3" method="get" action="${pageContext.request.contextPath}/admin/secure/orders">
             <div class="col-md-4">
                 <label for="startDate" class="form-label">Data Inizio</label>
                 <input type="date" class="form-control" id="startDate" name="startDate"
-                       value="<%= request.getParameter("startDate") != null ? request.getParameter("startDate") : "" %>">
+                       value="<%= startDate %>">
             </div>
             <div class="col-md-4">
                 <label for="endDate" class="form-label">Data Fine</label>
                 <input type="date" class="form-control" id="endDate" name="endDate"
-                       value="<%= request.getParameter("endDate") != null ? request.getParameter("endDate") : "" %>">
+                       value="<%= endDate %>">
             </div>
             <div class="col-md-4 align-self-end">
                 <button type="submit" class="btn btn-danger">Filtra per date</button>
