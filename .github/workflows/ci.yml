@@ -59,9 +59,8 @@ jobs:
         run: mvn -B org.pitest:pitest-maven:mutationCoverage
 
       - name: GitGuardian Secret Scanning
-        uses: GitGuardian/ggshield/action@v1
+        uses: GitGuardian/ggshield/actions/secret@v1.57.0
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
 
       # Install the Snyk CLI because the Snyk GitHub action returns an error with the current Java version (22).
