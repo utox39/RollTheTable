@@ -65,7 +65,7 @@ jobs:
 
       # Install the Snyk CLI because the Snyk GitHub action returns an error with the current Java version (22).
       - name: Install Snyk CLI
-        run: npm install --global snyk
+        run: npm install --global --ignore-scripts snyk@1.1309.1
 
       - name: Snyk Vulnerability Scan
         env:
