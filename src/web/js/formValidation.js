@@ -96,8 +96,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            const month = parseInt(match[1], 10);
-            const year = parseInt(match[2], 10);
+            const month = Number.parseInt(match[1], 10);
+            const year = Number.parseInt(match[2], 10);
             const now = new Date();
             const currentMonth = now.getMonth() + 1;
             const currentYear = now.getFullYear();
