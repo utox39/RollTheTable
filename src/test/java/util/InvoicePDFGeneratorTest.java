@@ -56,6 +56,28 @@ class InvoicePDFGeneratorTest {
     }
 
     @Test
+    void generatesReadablePdfFromProvidedCustomer() throws Exception {
+        CustomerBean customer = new CustomerBean();
+        customer.setName("Ada");
+        customer.setSurname("Lovelace");
+        InvoiceBean invoice = new InvoiceBean();
+        invoice.setPurchaseId(9);
+        invoice.setIva(new BigDecimal("22"));
+        OrdersBean order = new OrdersBean();
+        ProductBean product = new ProductBean();
+        product.setProductId("42");
+        product.setName("Test Book");
+        order.addProducts(product, 2, 12.50);
+
+        ByteArrayOutputStream output = InvoicePDFGenerator.generateInvoicePDF(invoice, order, customer);
+
+        assertNotNull(output);
+        try (PDDocument document = Loader.loadPDF(output.toByteArray())) {
+            assertTrue(new PDFTextStripper().getText(document).contains("Test Book"));
+        }
+    }
+
+    @Test
     void returnsNullWhenCustomerLookupFails() throws Exception {
         InvoiceBean invoice = new InvoiceBean();
         invoice.setCustomerId(7);
