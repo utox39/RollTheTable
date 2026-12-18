@@ -8,8 +8,7 @@ jobs:
     name: Check Dependabot Alerts
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      security-events: read
+      vulnerability-alerts: read
 
     steps:
       - name: Check for Dependabot alerts
