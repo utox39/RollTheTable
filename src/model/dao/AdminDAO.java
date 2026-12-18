@@ -10,6 +10,7 @@ import java.sql.SQLException;
 
 public class AdminDAO implements AdminModel {
 
+    @Override
     public synchronized AdminBean doRetriveById(int id) throws SQLException{
         Connection connection = null;
         AdminBean adminBean = null;
@@ -41,6 +42,7 @@ public class AdminDAO implements AdminModel {
         return adminBean;
     }
 
+    @Override
     public synchronized AdminBean authenticate(String login, String pswHash) throws SQLException {
         Connection connection = null;
         PreparedStatement preparedStatement = null;

@@ -15,6 +15,7 @@ import java.util.HashMap;
 
 public class CartDAO implements CartModel {
 
+    @Override
     public synchronized void addToCart(CustomerBean customer, CartBean cart) throws SQLException {
         String cartQuery = "insert into cart(customer_id) values(?) on duplicate key update customer_id = customer_id";
         String cartContainsQuery = "insert into cart_contains values(?, ? , ?) on duplicate key update quantity = ?";
@@ -77,6 +78,7 @@ public class CartDAO implements CartModel {
         }
     }
 
+    @Override
     public synchronized CartBean retrieveCart(CustomerBean customer) throws SQLException {
         String cartQuery = "SELECT cart_id FROM cart WHERE customer_id = ?";
         String cartContainsQuery = "SELECT product_id, quantity FROM cart_contains WHERE cart_id = ?";
@@ -130,6 +132,7 @@ public class CartDAO implements CartModel {
         return cart;
     }
 
+    @Override
     public synchronized void removeFromCart(CartBean cart, ProductBean product) throws SQLException {
         String removeFromCartQuery = "DELETE FROM cart_contains WHERE cart_id = ? AND product_id = ?";
         PreparedStatement stmt1 = null;
@@ -152,6 +155,7 @@ public class CartDAO implements CartModel {
         }
     }
 
+    @Override
     public synchronized void doUpdateQuantity(CartBean cart, ProductBean product, int quantity) throws SQLException {
         String updateQuantityQuery = "UPDATE cart_contains SET quantity = ? WHERE cart_id = ? AND product_id = ?";
         PreparedStatement stmt = null;
@@ -174,6 +178,7 @@ public class CartDAO implements CartModel {
         }
     }
 
+    @Override
     public synchronized void clearCart(int cartId) throws SQLException {
         Connection connection = DatabaseConnectionPool.getConnection();
         PreparedStatement stmt = null;

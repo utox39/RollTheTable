@@ -19,6 +19,7 @@ import java.util.Map;
 @WebServlet("/register")
 public class RegisterController extends HttpServlet {
 
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String checkCredential = request.getParameter("checkCredential");
         if (checkCredential != null && !checkCredential.isEmpty()) {
@@ -66,6 +67,7 @@ public class RegisterController extends HttpServlet {
         request.getRequestDispatcher("/views/register.jsp").forward(request, response);
     }
 
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String name = request.getParameter("name");
         String surname = request.getParameter("surname");

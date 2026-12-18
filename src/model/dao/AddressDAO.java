@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AddressDAO implements AddressModel {
+    @Override
     public synchronized AddressBean doRetrieveById(int id) throws SQLException {
         Connection connection = null;
         AddressBean addressBean = null;
@@ -52,6 +53,7 @@ public class AddressDAO implements AddressModel {
         return addressBean;
     }
 
+    @Override
     public synchronized List<AddressBean> doRetrieveAllByCustomerId(int customerId) throws SQLException {
         Connection connection = null;
         AddressBean addressBean = null;
@@ -96,6 +98,7 @@ public class AddressDAO implements AddressModel {
         return addressList;
     }
 
+    @Override
     public synchronized void doSave(AddressBean addressBean) throws SQLException {
         Connection connection = null;
         PreparedStatement preparedStatement = null;

@@ -19,6 +19,7 @@ import java.util.List;
 @WebServlet("/secure/customer")
 public class CustomerController extends HttpServlet {
 
+    @Override
     public void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         HttpSession session = req.getSession();
         CustomerBean customer = (CustomerBean) session.getAttribute("loggedUser");
@@ -37,6 +38,7 @@ public class CustomerController extends HttpServlet {
         req.getRequestDispatcher("/views/secure/customerProfile.jsp").forward(req, resp);
     }
 
+    @Override
     public void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         CustomerBean customer = (CustomerBean) req.getSession().getAttribute("loggedUser");
         if (customer == null) {

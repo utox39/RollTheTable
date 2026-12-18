@@ -15,6 +15,7 @@ public class InvoiceDAO {
 
 //    private static final String DELETE_BY_ID_SQL = "DELETE FROM invoice WHERE invoice_id = ?";
 
+    @Override
     public int doSave(InvoiceBean invoice) throws SQLException {
         Connection connection = null;
         PreparedStatement ps = null;
@@ -56,6 +57,7 @@ public class InvoiceDAO {
         return invoiceId;
     }
 
+    @Override
     public InvoiceBean doGetInvoiceById(int invoiceId) throws SQLException {
         Connection conn = DatabaseConnectionPool.getConnection();
         PreparedStatement ps = null;
@@ -78,6 +80,7 @@ public class InvoiceDAO {
         }
     }
 
+    @Override
     public List<InvoiceBean> doGetAllInvoices() throws SQLException {
         List<InvoiceBean> invoices = new ArrayList<>();
         Connection conn = DatabaseConnectionPool.getConnection();
@@ -105,6 +108,7 @@ public class InvoiceDAO {
 //        ps.executeUpdate();
 //    }
 
+    @Override
     public InvoiceBean doRetrieveByPurchaseId(int purchaseId) throws SQLException {
         String sql = "SELECT * FROM invoice WHERE purchase_id = ?";
         Connection conn = DatabaseConnectionPool.getConnection();

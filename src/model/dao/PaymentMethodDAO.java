@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PaymentMethodDAO implements PaymentMethodModel {
+    @Override
     public PaymentMethodBean doRetriveById(int id) throws SQLException {
         Connection connection = null;
         PaymentMethodBean paymentMethodBean = null;
@@ -44,6 +45,7 @@ public class PaymentMethodDAO implements PaymentMethodModel {
         return paymentMethodBean;
     }
 
+    @Override
     public synchronized List<PaymentMethodBean> doRetrieveAllByCustomerId(int customerId) throws SQLException {
         Connection connection = null;
         PaymentMethodBean paymentMethodBean = null;
@@ -81,6 +83,7 @@ public class PaymentMethodDAO implements PaymentMethodModel {
         return paymentMethodList;
     }
 
+    @Override
     public void doSave(PaymentMethodBean paymentMethodBean) throws SQLException {
         Connection connection = null;
         PreparedStatement preparedStatement = null;

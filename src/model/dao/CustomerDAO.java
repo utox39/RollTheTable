@@ -9,6 +9,7 @@ import model.idao.CustomerModel;
 import model.bean.CustomerBean;
 
 public class CustomerDAO implements CustomerModel {
+    @Override
     public synchronized List<CustomerBean> doRetrieveAll() throws SQLException {
         Connection connection = null;
         CustomerBean customerBean;
@@ -45,6 +46,7 @@ public class CustomerDAO implements CustomerModel {
         return customers;
     }
 
+    @Override
     public synchronized CustomerBean doRetriveById(int id) throws SQLException{
         Connection connection = null;
         CustomerBean customerBean = null;
@@ -108,6 +110,7 @@ public class CustomerDAO implements CustomerModel {
         }
     }
 
+    @Override
     public synchronized void doUpdate(CustomerBean customerBean) throws SQLException {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
@@ -135,6 +138,7 @@ public class CustomerDAO implements CustomerModel {
             DatabaseConnectionPool.releaseConnection(connection);
         }
     }
+    @Override
     public synchronized CustomerBean authenticate(String login, String pswHash) throws SQLException {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
@@ -168,6 +172,7 @@ public class CustomerDAO implements CustomerModel {
         return null;
     }
 
+    @Override
     public synchronized boolean doesCredentialExists(String credential) throws SQLException {
         Connection connection = null;
         PreparedStatement preparedStatement = null;

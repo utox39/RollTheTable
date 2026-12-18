@@ -94,6 +94,7 @@ public class GenerateInvoiceController extends HttpServlet {
             response.sendRedirect("views/fallback.jsp");
         }
     }
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         doGet(request, response);
     }

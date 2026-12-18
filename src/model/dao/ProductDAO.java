@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProductDAO implements ProductModel {
+    @Override
     public synchronized List<ProductBean> searchProduct(String query) throws SQLException {
         List<ProductBean> results = new ArrayList<>();
         Connection connection = null;
@@ -139,6 +140,7 @@ public class ProductDAO implements ProductModel {
         return products;
     }
 
+    @Override
     public synchronized void doSave(ProductBean productBean) throws SQLException {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
@@ -177,6 +179,7 @@ public class ProductDAO implements ProductModel {
         }
     }
 
+    @Override
     public synchronized void doUpdate(ProductBean productBean, int productId) throws SQLException {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
@@ -217,6 +220,7 @@ public class ProductDAO implements ProductModel {
         }
     }
 
+    @Override
     public synchronized void doDelete(int id) throws SQLException {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
@@ -239,6 +243,7 @@ public class ProductDAO implements ProductModel {
         }
     }
 
+    @Override
     public synchronized List<ProductBean> retrieveDiscountedProducts() throws SQLException {
         List<ProductBean> discountedProducts = new ArrayList<>();
         Connection connection = null;
@@ -284,6 +289,7 @@ public class ProductDAO implements ProductModel {
         return discountedProducts;
     }
 
+    @Override
     public synchronized List<ProductBean> retrieveLatestProducts() throws SQLException {
         List<ProductBean> latestProducts = new ArrayList<>();
         Connection connection = null;
@@ -330,6 +336,7 @@ public class ProductDAO implements ProductModel {
         return latestProducts;
     }
 
+    @Override
     public synchronized List<ProductBean> retrieveMostPurchasedProducts() throws SQLException {
         List<ProductBean> mostPurchasedProducts = new ArrayList<>();
 
