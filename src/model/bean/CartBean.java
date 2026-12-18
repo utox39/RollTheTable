@@ -79,8 +79,6 @@ public class CartBean implements Serializable {
       @       cart.containsKey(key)
       @       && cart.get(key) == \old(cart.get(key))
       @          + (key.productId.equals(product.productId) ? 1 : 0));
-      @ ensures (\forall ProductBean key; cart.containsKey(key);
-      @       \old(cart.containsKey(key)));
       @ ensures cart.size() == \old(cart.size())
       @       + ((\exists ProductBean key; \old(cart.containsKey(key))
       @             && key.productId.equals(product.productId)) ? 0 : 1);
@@ -120,8 +118,6 @@ public class CartBean implements Serializable {
       @       cart.containsKey(key)
       @       && cart.get(key) == (key.productId.equals(product.productId)
       @          ? quantity : \old(cart.get(key))));
-      @ ensures (\forall ProductBean key; cart.containsKey(key);
-      @       \old(cart.containsKey(key)));
       @ ensures cart.size() == \old(cart.size())
       @       + ((\exists ProductBean key; \old(cart.containsKey(key))
       @             && key.productId.equals(product.productId)) ? 0 : 1);

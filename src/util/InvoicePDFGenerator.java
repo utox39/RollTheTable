@@ -27,11 +27,20 @@ public class InvoicePDFGenerator {
             new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
 
     public static ByteArrayOutputStream generateInvoicePDF(InvoiceBean invoice, OrdersBean order) throws IOException {
+        try {
+            CustomerBean customer = new CustomerDAO().doRetriveById(invoice.getCustomerId());
+            return generateInvoicePDF(invoice, order, customer);
+        } catch (SQLException e) {
+            ServerLogger.severe(InvoicePDFGenerator.class.getName(), "InvoicePDFGenerator SQLException: " + e.getMessage());
+        }
+        return null;
+    }
+
+    public static ByteArrayOutputStream generateInvoicePDF(
+            InvoiceBean invoice, OrdersBean order, CustomerBean customer) throws IOException {
         try (PDDocument document = new PDDocument()) {
             PDPage page = new PDPage(PDRectangle.A4);
             document.addPage(page);
-
-            CustomerBean customer = new CustomerDAO().doRetriveById(invoice.getCustomerId());
 
             try (PDPageContentStream contentStream = new PDPageContentStream(document, page)) {
                 // HEADER AZIENDA
@@ -104,11 +113,7 @@ public class InvoicePDFGenerator {
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
             document.save(outputStream);
             return outputStream;
-
-        } catch (SQLException e) {
-            ServerLogger.severe(InvoicePDFGenerator.class.getName(), "InvoicePDFGenerator SQLException: " + e.getMessage());
         }
-        return null;
     }
 
     private static void writeText(PDPageContentStream cs, String text, float x, float y) throws IOException {
