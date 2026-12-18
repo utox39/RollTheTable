@@ -178,7 +178,6 @@ public class CartDAO implements CartModel {
         }
     }
 
-    @Override
     public synchronized void clearCart(int cartId) throws SQLException {
         Connection connection = DatabaseConnectionPool.getConnection();
         PreparedStatement stmt = null;

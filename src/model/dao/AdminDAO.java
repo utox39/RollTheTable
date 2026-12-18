@@ -42,7 +42,6 @@ public class AdminDAO implements AdminModel {
         return adminBean;
     }
 
-    @Override
     public synchronized AdminBean authenticate(String login, String pswHash) throws SQLException {
         Connection connection = null;
         PreparedStatement preparedStatement = null;

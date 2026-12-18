@@ -2,12 +2,13 @@ package model.dao;
 
 import db.DatabaseConnectionPool;
 import model.bean.InvoiceBean;
+import model.idao.InvoiceModel;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class InvoiceDAO {
+public class InvoiceDAO implements InvoiceModel {
 
     private static final String SELECT_BY_ID_SQL = "SELECT * FROM invoice WHERE invoice_id = ?";
 
@@ -57,7 +58,6 @@ public class InvoiceDAO {
         return invoiceId;
     }
 
-    @Override
     public InvoiceBean doGetInvoiceById(int invoiceId) throws SQLException {
         Connection conn = DatabaseConnectionPool.getConnection();
         PreparedStatement ps = null;
@@ -80,7 +80,6 @@ public class InvoiceDAO {
         }
     }
 
-    @Override
     public List<InvoiceBean> doGetAllInvoices() throws SQLException {
         List<InvoiceBean> invoices = new ArrayList<>();
         Connection conn = DatabaseConnectionPool.getConnection();
@@ -108,7 +107,6 @@ public class InvoiceDAO {
 //        ps.executeUpdate();
 //    }
 
-    @Override
     public InvoiceBean doRetrieveByPurchaseId(int purchaseId) throws SQLException {
         String sql = "SELECT * FROM invoice WHERE purchase_id = ?";
         Connection conn = DatabaseConnectionPool.getConnection();

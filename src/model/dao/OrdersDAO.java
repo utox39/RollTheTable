@@ -260,7 +260,6 @@ public class OrdersDAO implements OrdersModel {
         return ordersList;
     }
 
-    @Override
     public synchronized List<OrdersBean> doRetrieveOrdersByDateRange(Date startDate, Date endDate) throws SQLException {
         ArrayList<OrdersBean> ordersList = new ArrayList<>();
         Connection connection = null;
