@@ -60,6 +60,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (response.ok) {
           location.reload();
         }
+      }).catch(() => {
+        alert("Could not save payment method. Please try again.");
       });
     });
 }); // Close addEventListener "DOMContentLoaded"

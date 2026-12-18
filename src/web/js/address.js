@@ -93,6 +93,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (response.ok) {
         location.reload();
       }
+    }).catch(() => {
+      alert("Could not save address. Please try again.");
     });
   }
   document
