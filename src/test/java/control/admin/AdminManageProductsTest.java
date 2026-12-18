@@ -130,7 +130,7 @@ class AdminManageProductsTest {
     }
 
     @Test
-    void invalidNumericProductValueReturnsInternalServerError() throws Exception {
+    void invalidNumericProductValueReturnsBadRequest() throws Exception {
         HttpServletRequest request = mock(HttpServletRequest.class);
         HttpServletResponse response = mock(HttpServletResponse.class);
         when(request.getParameter("op")).thenReturn("add");
@@ -138,7 +138,7 @@ class AdminManageProductsTest {
 
         new AdminManageProducts().doGet(request, response);
 
-        verify(response).sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+        verify(response).sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid numeric parameter.");
     }
 
     private void productParameters(HttpServletRequest request) {
