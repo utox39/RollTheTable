@@ -58,11 +58,17 @@ public class OrderController extends HttpServlet {
 
         // Set order details
         orderBean.setCustomerId(user.getCustomerId());
-        orderBean.setPaymentMethodId(Integer.parseInt(request.getParameter("paymentMethod")));
-        orderBean.setShippingAddressId(Integer.parseInt(request.getParameter("shippingAddress")));
-        orderBean.setBillingAddressId(Integer.parseInt(request.getParameter("billingAddress")));
+        try {
+            orderBean.setPaymentMethodId(Integer.parseInt(request.getParameter("paymentMethod")));
+            orderBean.setShippingAddressId(Integer.parseInt(request.getParameter("shippingAddress")));
+            orderBean.setBillingAddressId(Integer.parseInt(request.getParameter("billingAddress")));
+            orderBean.setShippingPrice(Double.parseDouble(request.getParameter("shipping-option")));
+        } catch (NumberFormatException | NullPointerException e) {
+            ServerLogger.severe(OrderController.class.getName(), "Invalid order parameter: " + e.getMessage());
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid order parameters.");
+            return;
+        }
         orderBean.setPurchaseDate(new Date());
-        orderBean.setShippingPrice(Double.parseDouble(request.getParameter("shipping-option")));
 
         try {
             // Retrieve supporting beans

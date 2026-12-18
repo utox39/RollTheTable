@@ -59,7 +59,11 @@ public class ProductDAO implements ProductModel {
             connection = DatabaseConnectionPool.getConnection();
             preparedStatement = connection.prepareStatement(sql);
 
-            preparedStatement.setInt(1, Integer.parseInt(id));
+            try {
+                preparedStatement.setInt(1, Integer.parseInt(id));
+            } catch (NumberFormatException e) {
+                throw new SQLException("Invalid product id: " + id, e);
+            }
 
             ResultSet resultSet = preparedStatement.executeQuery();
             if (resultSet.next()) {

@@ -48,7 +48,14 @@ public class CustomerController extends HttpServlet {
 
         CustomerDAO customerDAO = new CustomerDAO();
 
-        customer.setCustomerId(Integer.parseInt(req.getParameter("customerId")));
+        try {
+            customer.setCustomerId(Integer.parseInt(req.getParameter("customerId")));
+        } catch (NumberFormatException e) {
+            ServerLogger.severe(CustomerController.class.getName(), "Invalid customerId parameter: " + e.getMessage());
+            resp.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid customerId format.");
+            return;
+        }
+
         customer.setUsername(req.getParameter("username"));
         customer.setName(req.getParameter("name"));
         customer.setSurname(req.getParameter("surname"));

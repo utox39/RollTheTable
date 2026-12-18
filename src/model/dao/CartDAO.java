@@ -15,6 +15,14 @@ import java.util.HashMap;
 
 public class CartDAO implements CartModel {
 
+    private static int parseProductId(ProductBean product) throws SQLException {
+        try {
+            return Integer.parseInt(product.getProductId());
+        } catch (NumberFormatException e) {
+            throw new SQLException("Invalid product id: " + product.getProductId(), e);
+        }
+    }
+
     @Override
     public synchronized void addToCart(CustomerBean customer, CartBean cart) throws SQLException {
         String cartQuery = "insert into cart(customer_id) values(?) on duplicate key update customer_id = customer_id";
@@ -49,7 +57,7 @@ public class CartDAO implements CartModel {
             cart.getCart().forEach((product, quantity) -> {
                 try {
                     finalStmt.setInt(1, finalCartId);
-                    finalStmt.setInt(2, Integer.parseInt(product.getProductId()));
+                    finalStmt.setInt(2, parseProductId(product));
                     finalStmt.setInt(3, quantity);
                     finalStmt.setInt(4, quantity);
                     finalStmt.addBatch();
@@ -143,7 +151,7 @@ public class CartDAO implements CartModel {
             stmt1 = connection.prepareStatement(removeFromCartQuery);
 
             stmt1.setInt(1, cart.getCartId());
-            stmt1.setInt(2, Integer.parseInt(product.getProductId()));
+            stmt1.setInt(2, parseProductId(product));
             stmt1.executeUpdate();
             connection.commit();
         } finally {
@@ -166,7 +174,7 @@ public class CartDAO implements CartModel {
             stmt = connection.prepareStatement(updateQuantityQuery);
             stmt.setInt(1, quantity);
             stmt.setInt(2, cart.getCartId());
-            stmt.setInt(3, Integer.parseInt(product.getProductId()));
+            stmt.setInt(3, parseProductId(product));
             stmt.executeUpdate();
             connection.commit();
         } finally {

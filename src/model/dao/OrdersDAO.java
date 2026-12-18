@@ -108,7 +108,12 @@ public class OrdersDAO implements OrdersModel {
             Map<ProductBean, OrdersBean.PurchaseInfo> products = ordersBean.getProducts();
             for (Map.Entry<ProductBean, OrdersBean.PurchaseInfo> product : products.entrySet()) {
                 ps2.setInt(1, orderId);
-                ps2.setInt(2, Integer.parseInt(product.getKey().getProductId()));
+                String productId = product.getKey().getProductId();
+                try {
+                    ps2.setInt(2, Integer.parseInt(productId));
+                } catch (NumberFormatException e) {
+                    throw new SQLException("Invalid product id: " + productId, e);
+                }
                 ps2.setInt(3, product.getValue().getQuantity());
                 ps2.setDouble(4, product.getValue().getPriceAtPurchase());
 
