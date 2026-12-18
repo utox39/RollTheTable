@@ -95,8 +95,11 @@ public class AdminManageProducts extends HttpServlet {
                     response.sendRedirect(request.getContextPath() + "/admin/secure/manageProducts?error=invalid_op");
             }
 
-        } catch (SQLException | NumberFormatException e) {
-            ServerLogger.severe(AdminManageProducts.class.getName(), "Exception: " + e.getMessage());
+        } catch (NumberFormatException e) {
+            ServerLogger.severe(AdminManageProducts.class.getName(), "Invalid numeric parameter: " + e.getMessage());
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid numeric parameter.");
+        } catch (SQLException e) {
+            ServerLogger.severe(AdminManageProducts.class.getName(), "SQLException: " + e.getMessage());
             response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         }
     }
