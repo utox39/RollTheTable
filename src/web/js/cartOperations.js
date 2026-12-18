@@ -8,6 +8,8 @@ function doCartOperation(op, productId) {
                 location.reload();
             }
         }
+    }).catch(() => {
+        alert("Cart operation failed. Please try again.");
     })
 }
 
