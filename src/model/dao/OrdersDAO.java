@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 public class OrdersDAO implements OrdersModel {
+    @Override
     public synchronized OrdersBean doRetriveById(int id) throws SQLException {
         Connection connection = null;
         OrdersBean ordersBean;
@@ -71,6 +72,7 @@ public class OrdersDAO implements OrdersModel {
         return ordersBean;
     }
 
+    @Override
     public synchronized int doSave(OrdersBean ordersBean) throws SQLException {
         Connection connection = null;
         PreparedStatement ps1 = null;
@@ -131,6 +133,7 @@ public class OrdersDAO implements OrdersModel {
         return orderId;
     }
 
+    @Override
     public synchronized List<OrdersBean> doRetrieveAll() throws SQLException {
         ArrayList<OrdersBean> ordersList = new ArrayList<>();
 
@@ -192,6 +195,7 @@ public class OrdersDAO implements OrdersModel {
 
         return ordersList;
     }
+    @Override
     public synchronized List<OrdersBean> doRetrieveAllByCustomerId(int id) throws SQLException {
         ArrayList<OrdersBean> ordersList = new ArrayList<>();
 

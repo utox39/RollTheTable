@@ -12,6 +12,7 @@ import java.sql.SQLException;
 @WebServlet("/admin/secure/users")
 public class AdminVisualizeUsersController extends HttpServlet {
 
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws javax.servlet.ServletException, java.io.IOException {
         CustomerDAO customerDAO = new CustomerDAO();
         try {
@@ -23,6 +24,7 @@ public class AdminVisualizeUsersController extends HttpServlet {
         request.getRequestDispatcher("/views/admin/secure/users.jsp").forward(request, response);
     }
 
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws javax.servlet.ServletException, java.io.IOException {
     }
 }

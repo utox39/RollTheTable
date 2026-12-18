@@ -2,12 +2,13 @@ package model.dao;
 
 import db.DatabaseConnectionPool;
 import model.bean.InvoiceBean;
+import model.idao.InvoiceModel;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class InvoiceDAO {
+public class InvoiceDAO implements InvoiceModel {
 
     private static final String SELECT_BY_ID_SQL = "SELECT * FROM invoice WHERE invoice_id = ?";
 
@@ -15,6 +16,7 @@ public class InvoiceDAO {
 
 //    private static final String DELETE_BY_ID_SQL = "DELETE FROM invoice WHERE invoice_id = ?";
 
+    @Override
     public int doSave(InvoiceBean invoice) throws SQLException {
         Connection connection = null;
         PreparedStatement ps = null;

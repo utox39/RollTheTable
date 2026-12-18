@@ -45,6 +45,7 @@ public class CustomerDAO implements CustomerModel {
         return customers;
     }
 
+    @Override
     public synchronized CustomerBean doRetriveById(int id) throws SQLException{
         Connection connection = null;
         CustomerBean customerBean = null;

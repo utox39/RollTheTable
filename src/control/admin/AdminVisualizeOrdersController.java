@@ -14,6 +14,7 @@ import java.sql.SQLException;
 
 @WebServlet("/admin/secure/orders")
 public class AdminVisualizeOrdersController extends HttpServlet {
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String ordersAttr = "orders";
         request.removeAttribute(ordersAttr);
@@ -60,6 +61,7 @@ public class AdminVisualizeOrdersController extends HttpServlet {
         request.getRequestDispatcher("/views/admin/secure/orders.jsp").forward(request, response);
     }
 
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         doGet(request, response);
     }
